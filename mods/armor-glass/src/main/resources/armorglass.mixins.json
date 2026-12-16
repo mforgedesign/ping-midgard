@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "dev.mforge.armorglass.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"CompositeRenderTypeAccessor",
+		"CompositeStateAccessor",
+		"EmptyTextureStateShardInvoker",
+		"HumanoidArmorLayerMixin",
+		"CustomHeadLayerMixin",
+		"LivingEntityRendererMixin",
+		"EquipmentLayerRendererMixin",
+		"ItemModelResolverMixin",
+		"ItemStackRenderStateAccessor"
+	],
+	"injectors": { "defaultRequire": 1 }
+}

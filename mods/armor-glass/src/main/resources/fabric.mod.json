@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "armorglass",
+	"version": "${version}",
+	"name": "Armor Glass",
+	"description": "Deixa a armadura dos jogadores translúcida para mostrar a skin/modelo CPM. Inclui a correção de armaduras do Midgard (atlas do ItemsAdder com shader e brilho em itens vestidos). Painel no F9.",
+	"authors": ["mforgedesign"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": { "client": ["dev.mforge.armorglass.ArmorGlassFabric"] },
+	"mixins": ["armorglass.mixins.json"],
+	"accessWidener": "armorglass.accesswidener",
+	"depends": {
+		"fabricloader": ">=0.16.9",
+		"minecraft": "~1.21.4",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"breaks": { "midgardarmorfix": "*" },
+	"suggests": { "iris": "*" }
+}
