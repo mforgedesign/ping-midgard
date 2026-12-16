@@ -10,7 +10,7 @@ Veja a skin ou o modelo CPM através da armadura.
 
 Install JDK 21 and set JAVA_HOME. Run `./gradlew build` (Windows: `gradlew.bat build`). Copy the JAR from `build/libs` to your Fabric 1.21.4 mods folder with Fabric API installed.
 
-Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/armor-glass/releases) ou compile com o Gradle Wrapper.
+Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/ping-midgard/releases/tag/armor-glass-v1.2.0-community) ou compile com o Gradle Wrapper.
 
 
 ## Contributing · Contribuições

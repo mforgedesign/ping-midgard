@@ -10,7 +10,7 @@ Efeitos visuais e animações para personagens de Midgard.
 
 Install JDK 21 and set JAVA_HOME. Run `./gradlew build` (Windows: `gradlew.bat build`). Copy the JAR from `build/libs` to your Fabric 1.21.4 mods folder with Fabric API installed.
 
-Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/efeitos-midgard/releases) ou compile com o Gradle Wrapper.
+Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/ping-midgard/releases/tag/efeitos-midgard-v1.0.3-community) ou compile com o Gradle Wrapper.
 
 
 ## Dependencies · Dependências

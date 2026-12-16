@@ -6,5 +6,5 @@ Importado em 16/12/2026. As datas são dos artefatos locais, sem garantia de pub
 
 | Date · Data | JAR | SHA-256 |
 |---|---|---|
-| 2026-11-08 | [combatemidgard-1.0.0.jar](https://github.com/mforgedesign/combate-midgard/releases/download/archive-2026-12-16/combatemidgard-1.0.0.jar) | f9599a13920f06041d7ac1e0d41198d9eebf6a4a635bceaa314b72b394b4505f |
-| 2026-12-04 | [combatemidgard-1.0.1.jar](https://github.com/mforgedesign/combate-midgard/releases/download/archive-2026-12-16/combatemidgard-1.0.1.jar) | 9e1314f9ad59c135ef6bc4fcf1777d237abdd654062aa415283f848418932f34 |
+| 2026-11-08 | [combatemidgard-1.0.0.jar](https://github.com/mforgedesign/ping-midgard/releases/download/combate-midgard-archive-2026-12-16/combatemidgard-1.0.0.jar) | f9599a13920f06041d7ac1e0d41198d9eebf6a4a635bceaa314b72b394b4505f |
+| 2026-12-04 | [combatemidgard-1.0.1.jar](https://github.com/mforgedesign/ping-midgard/releases/download/combate-midgard-archive-2026-12-16/combatemidgard-1.0.1.jar) | 9e1314f9ad59c135ef6bc4fcf1777d237abdd654062aa415283f848418932f34 |

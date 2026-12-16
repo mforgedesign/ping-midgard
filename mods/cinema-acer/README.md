@@ -10,7 +10,7 @@ Cliente de cinema no Minecraft. Serviços de mídia e salas e bibliotecas nativa
 
 Install JDK 21 and set JAVA_HOME. Run `./gradlew build` (Windows: `gradlew.bat build`). Copy the JAR from `build/libs` to your Fabric 1.21.4 mods folder with Fabric API installed.
 
-Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/cinema-acer/releases) ou compile com o Gradle Wrapper.
+Use Java 21 e Fabric API para Minecraft 1.21.4. Baixe o JAR em [Releases](https://github.com/mforgedesign/ping-midgard/releases/tag/cinema-acer-v0.3.6-community) ou compile com o Gradle Wrapper.
 
 
 This client uses placeholder endpoints. Playback requires compatible room and media services and native libmpv. Review Lib.java before use. The MIT license applies only to original client code.
