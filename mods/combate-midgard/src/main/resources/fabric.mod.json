@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "combatemidgard",
+  "version": "${version}",
+  "name": "Combate de Midgard",
+  "description": "Ataques épicos, Soco Poderoso e o ensino do Combate: cartas assinadas pelo mestre e pelos professores.",
+  "authors": [
+    "MetroidVant (Saint Thalassus)"
+  ],
+  "contributors": [
+    "Epic Fight team (Yesman, Antikythera Studios): attack animations, used with permission",
+    "Weapons of Miracles team (reascer): attack animations, used with permission"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "combatemidgard.CombateFabric"
+    ]
+  },
+  "mixins": [
+    "combatemidgard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "autoridadedomar": "*",
+    "efeitosmidgard": "*",
+    "cpm": "*"
+  }
+}
