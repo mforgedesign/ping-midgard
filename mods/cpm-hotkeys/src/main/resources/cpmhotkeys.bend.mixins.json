@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cpmhotkeys.mixin",
+  "refmap": "cpm-hotkeys-refmap.json",
+  "plugin": "cpmhotkeys.BendMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "bend.ArmorLayerBendMixin", "bend.ModelPartBendMixin", "bend.LivingEntityRendererBendMixin", "bend.PlayerModelBendMixin",
+    "bendcpm.RedirectBaseBendMixin", "bendcpm.RedirectHolderInvoker", "bendcpm.RedirectBaseAccessor", "bendcpm.RedirectVanillaBendMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

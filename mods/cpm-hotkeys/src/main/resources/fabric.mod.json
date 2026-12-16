@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "cpmhotkeys",
+  "version": "${version}",
+  "name": "CPM Hotkeys",
+  "description": "Keybinds for Customizable Player Models: 10 model hotkeys set up in their own panel (opened by a key or from Mod Menu), next/previous model, resend the current model to everyone, and optional automatic resend every 30 s to 10 min. Keys fire once per press, and bindings that share a key (e.g. sneak and voice chat's whisper) all keep working.",
+  "authors": [
+    "MetroidVant (Saint Thalassus)"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "cpmhotkeys.CpmHotkeysFabric"
+    ],
+    "modmenu": [
+      "cpmhotkeys.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "cpmhotkeys.mixins.json",
+    "cpmhotkeys.bend.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "fabric-key-binding-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-networking-api-v1": "*",
+    "fabric-rendering-v1": "*",
+    "cpm": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
