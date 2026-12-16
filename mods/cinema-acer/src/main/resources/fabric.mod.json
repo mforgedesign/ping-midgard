@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cinema_acer",
+  "version": "${version}",
+  "name": "Cinema Acer",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cine.Cinema"
+    ],
+    "client": [
+      "cine.Client"
+    ]
+  },
+  "depends": {
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*",
+    "fabricloader": ">=0.16.14"
+  }
+}
