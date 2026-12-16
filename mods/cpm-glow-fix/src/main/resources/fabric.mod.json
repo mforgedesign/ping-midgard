@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "cpmglowfix",
+  "version": "${version}",
+  "name": "CPM Glow Fix",
+  "description": "Faz as partes brilhantes (glow) dos modelos do Customizable Player Models continuarem visiveis contra o ceu quando um shader do Iris esta ligado.",
+  "authors": ["Midgard"],
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["cpmglowfix.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "cpm": "*"
+  },
+  "suggests": { "iris": "*" }
+}

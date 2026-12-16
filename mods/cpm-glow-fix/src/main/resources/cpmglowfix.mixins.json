@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cpmglowfix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["CustomRenderTypesMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
