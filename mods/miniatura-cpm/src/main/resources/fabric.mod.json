@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "miniaturacpm",
+  "version": "${version}",
+  "name": "Miniatura CPM",
+  "description": "Exibe uma miniatura em tempo real no canto inferior direito com a skin ou modelo CPM atualmente carregado, incluindo gestos do CPM e emotes do Emotecraft.",
+  "authors": [
+    "Midgard"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "miniaturacpm.MiniaturaCpmClient"
+    ],
+    "modmenu": [
+      "miniaturacpm.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "miniaturacpm.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "fabric-key-binding-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-command-api-v2": "*",
+    "fabric-rendering-v1": "*"
+  },
+  "suggests": {
+    "cpm": "*",
+    "emotecraft": "*",
+    "modmenu": "*"
+  }
+}
