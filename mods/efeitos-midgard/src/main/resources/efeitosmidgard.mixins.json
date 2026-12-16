@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "efeitosmidgard.mixin",
+  "refmap": "efeitos-midgard-refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["CameraMixin", "KeyboardInputMixin", "MouseHandlerMixin", "GameRendererAccessor", "TemorRenderMixin", "CorteRaioMixin", "CorteRaioRenderMixin", "CorteSomMixin", "CorteCeuMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

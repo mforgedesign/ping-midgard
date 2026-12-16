@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "efeitosmidgard",
+  "version": "${version}",
+  "name": "Efeitos de Midgard",
+  "description": "Animações e efeitos visuais das skills de Midgard (Solar Punch, Corte, Tentáculos, Temor e outros).",
+  "authors": [
+    "MetroidVant (Saint Thalassus)"
+  ],
+  "contributors": [
+    "Epic Fight team (Yesman, Antikythera Studios): attack animations, used with permission"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "efeitosmidgard.SocoEmotes"
+    ],
+    "client": [
+      "efeitosmidgard.EfeitosFabric"
+    ]
+  },
+  "mixins": [
+    "efeitosmidgard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "autoridadedomar": "*",
+    "cpm": "*"
+  }
+}

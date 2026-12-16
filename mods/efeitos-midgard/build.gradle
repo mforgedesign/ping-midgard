@@ -1,0 +1,81 @@
+plugins {
+	id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+// Loom adiciona maven.fabricmc.net e o repositorio da Mojang automaticamente.
+
+// Jars locais do perfil Midgard (remapeados pelo Loom). Ajuste se o perfil mudar.
+def extraMods = System.getenv('EXTRA_MODS') ?: file('libs').absolutePath
+def midgardMods = System.getenv('MIDGARD_MODS') ?: file('libs').absolutePath
+def localModJars = [
+	"${midgardMods}/CustomPlayerModels-Fabric-1.21.4-0.6.27a.jar",
+	"${midgardMods}/emotecraft-fabric-for-MC1.21.4-2.5.8.jar",
+	"${midgardMods}/player-animation-lib-fabric-2.0.5+1.21.4.jar",
+	"${midgardMods}/modmenu-13.0.4.jar",
+	"${midgardMods}/cloth-config-17.0.144-fabric.jar"
+]
+// -Pshaders: runClient also loads Sodium and Iris, to see the effects under the user's shader pack.
+def shaderJars = project.hasProperty('shaders') ? [
+	"${midgardMods}/sodium-fabric-0.6.13+mc1.21.4.jar",
+	"${midgardMods}/iris-fabric-1.8.8+mc1.21.4.jar"
+] : []
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Dependencias locais (compile-time): CPM, Emotecraft, Mod Menu, Cloth Config
+	modCompileOnly files(localModJars)
+	// Mesmas dependencias em runtime para runClient
+	modLocalRuntime files(localModJars)
+	modLocalRuntime files(shaderJars)
+	// autoridadedomar (o addon do Povo do Mar): C depende dele; B nao importa nada de C
+	modImplementation files("${extraMods}/autoridadedomar-1.0.0.jar")
+	// Iris's own libraries (nested in its jar, not unpacked by files()): run/irislibs
+	if (project.hasProperty('shaders')) {
+		runtimeOnly files("run/irislibs/antlr4-runtime-4.13.1.jar", "run/irislibs/glsl-transformer-2.0.1.jar", "run/irislibs/jcpp-1.4.14.jar")
+	}
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+// Run de teste (so para o runClient deste projeto). Sem o worker local o client vira mestre real e derruba o do usuario.
+// Testes escondidos entram por -Ptestes="-Dautoridade.corte=5:lado -Dautoridade.teste.solar=true" (ver CorteTeste, HudTeste, MiraTeste).
+loom {
+	runs {
+		client {
+			vmArg "-Xmx3G"
+			vmArg "-Dautoridade.worker=ws://127.0.0.1:9/ws"
+			(project.findProperty('testes') ?: '').split(' ').findAll { it }.each { vmArg it }
+			programArgs "--quickPlaySingleplayer", "autotest"
+		}
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.encoding = "UTF-8"
+	it.options.release = 21
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+

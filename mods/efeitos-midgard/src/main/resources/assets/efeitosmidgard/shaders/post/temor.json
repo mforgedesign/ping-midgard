@@ -1,0 +1,18 @@
+{
+    "vertex": "minecraft:post/screenquad",
+    "fragment": "efeitosmidgard:post/temor",
+    "samplers": [
+        { "name": "InSampler" },
+        { "name": "TurvoSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat",  "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "OutSize",  "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Forca",    "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Pulso",    "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "CentroX",  "type": "float", "count": 1, "values": [ 0.5 ] },
+        { "name": "CentroY",  "type": "float", "count": 1, "values": [ 0.5 ] },
+        { "name": "Buraco",   "type": "float", "count": 1, "values": [ 0.1 ] },
+        { "name": "Visivel",  "type": "float", "count": 1, "values": [ 0.0 ] }
+    ]
+}

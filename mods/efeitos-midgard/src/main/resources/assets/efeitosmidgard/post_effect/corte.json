@@ -1,0 +1,45 @@
+{
+    "targets": {
+        "swap": {},
+        "turvo": {}
+    },
+    "passes": [
+        {
+            "program": "minecraft:post/box_blur",
+            "inputs": [ { "sampler_name": "In", "target": "minecraft:main", "bilinear": true } ],
+            "output": "swap",
+            "uniforms": [ { "name": "BlurDir", "values": [ 1.0, 0.0 ] } ]
+        },
+        {
+            "program": "minecraft:post/box_blur",
+            "inputs": [ { "sampler_name": "In", "target": "swap", "bilinear": true } ],
+            "output": "turvo",
+            "uniforms": [ { "name": "BlurDir", "values": [ 0.0, 1.0 ] } ]
+        },
+        {
+            "program": "minecraft:post/box_blur",
+            "inputs": [ { "sampler_name": "In", "target": "turvo", "bilinear": true } ],
+            "output": "swap",
+            "uniforms": [ { "name": "BlurDir", "values": [ 1.0, 0.0 ] }, { "name": "RadiusMultiplier", "values": [ 0.5 ] } ]
+        },
+        {
+            "program": "minecraft:post/box_blur",
+            "inputs": [ { "sampler_name": "In", "target": "swap", "bilinear": true } ],
+            "output": "turvo",
+            "uniforms": [ { "name": "BlurDir", "values": [ 0.0, 1.0 ] }, { "name": "RadiusMultiplier", "values": [ 0.5 ] } ]
+        },
+        {
+            "program": "efeitosmidgard:post/corte",
+            "inputs": [
+                { "sampler_name": "In", "target": "minecraft:main" },
+                { "sampler_name": "Turvo", "target": "turvo", "bilinear": true }
+            ],
+            "output": "swap"
+        },
+        {
+            "program": "minecraft:post/blit",
+            "inputs": [ { "sampler_name": "In", "target": "swap" } ],
+            "output": "minecraft:main"
+        }
+    ]
+}

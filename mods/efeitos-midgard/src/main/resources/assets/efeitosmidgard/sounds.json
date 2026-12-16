@@ -1,0 +1,4 @@
+{
+  "susto": {"sounds": [{"name": "efeitosmidgard:susto", "stream": true}]},
+  "corte_x": {"sounds": ["efeitosmidgard:corte_x"]}
+}

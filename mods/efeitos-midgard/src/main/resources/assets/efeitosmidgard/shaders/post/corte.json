@@ -1,0 +1,19 @@
+{
+    "vertex": "minecraft:post/screenquad",
+    "fragment": "efeitosmidgard:post/corte",
+    "samplers": [
+        { "name": "InSampler" },
+        { "name": "TurvoSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat",  "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "OutSize",  "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Mono",     "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Inverte",  "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Zoom",     "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Borrao",   "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "CentroX",  "type": "float", "count": 1, "values": [ 0.5 ] },
+        { "name": "CentroY",  "type": "float", "count": 1, "values": [ 0.5 ] },
+        { "name": "Claro",    "type": "float", "count": 1, "values": [ 0.0 ] }
+    ]
+}
