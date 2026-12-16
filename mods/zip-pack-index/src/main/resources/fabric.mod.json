@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "zipidx",
+  "version": "${version}",
+  "name": "Zip Pack Index",
+  "description": "Indexes zipped resource packs once so resource reloads stop rescanning the whole zip for every folder (big server packs load much faster).",
+  "authors": [
+    "mforgedesign"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "mixins": [
+    "zipidx.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4"
+  }
+}
