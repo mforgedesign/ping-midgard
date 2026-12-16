@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "pingmidgard",
+  "version": "${version}",
+  "name": "Ping de Midgard",
+  "description": "Ping de localizacao: aponte a mira para um bloco e aperte a tecla. Quem tem o mod no mesmo servidor ve um marcador ali por 5 s (atraves das paredes). Sincroniza pelo Worker da Cloudflare, sem precisar do mod no servidor.",
+  "authors": ["MetroidVant (Saint Thalassus)"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pingmidgard.PingFabric"],
+    "journeymap": ["pingmidgard.JMapa"]
+  },
+  "suggests": { "journeymap": "*" },
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "fabric-key-binding-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*",
+    "fabric-networking-api-v1": "*",
+    "fabric-rendering-v1": "*"
+  }
+}

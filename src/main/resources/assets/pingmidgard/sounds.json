@@ -1,0 +1,6 @@
+{
+  "ping": {
+    "subtitle": "subtitles.pingmidgard.ping",
+    "sounds": [{ "name": "pingmidgard:ping", "stream": false }]
+  }
+}
