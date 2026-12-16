@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "modsplusavisos",
+  "version": "${version}",
+  "name": "Mods Plus Avisos",
+  "description": "Botão de avisos na tela inicial: mostra mods novos do Mods Plus e atualizações prontas, com botão para instalar e reiniciar o jogo.",
+  "authors": ["MetroidVant (Saint Thalassus)"],
+  "contact": { "homepage": "http://127.0.0.1:8787" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["modsplusavisos.AvisosFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16",
+    "minecraft": "1.21.4",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
