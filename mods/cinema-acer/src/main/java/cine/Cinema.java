@@ -57,7 +57,6 @@ public class Cinema implements ModInitializer {
   anchor=System.nanoTime();
   if(action.equals("stop"))url="";
   if(!action.equals("seek"))running=!action.equals("pause")&&!url.isEmpty();
-  if(action.equals("play"))anchor+=14_000_000_000L;
   broadcast(s);
   return 1;
  }

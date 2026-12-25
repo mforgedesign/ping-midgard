@@ -15,6 +15,11 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 public class Client implements ClientModInitializer {
  private static final ResourceLocation SCREEN=ResourceLocation.fromNamespaceAndPath("cinema_acer","screen");
  private Player player;
+ private Youtube youtube;
+ private int ytVolume=75;
+ private boolean ccDown;
+ private boolean hasPlayer(){return player!=null||youtube!=null;}
+ private boolean imageReady(){return youtube!=null?youtube.ready:player!=null&&player.ready;}
  private DynamicTexture tex;
  private Cinema.Sync state;
  private long base,opened;
@@ -46,12 +51,22 @@ public class Client implements ClientModInitializer {
  }
  private void clear(){
   state=null;full=false;pending=null;
+  if(youtube!=null){youtube.close();youtube=null;}
   if(player!=null){player.close();player=null;}
   if(tex!=null){Minecraft.getInstance().getTextureManager().release(SCREEN);tex=null;}
  }
  private void accept(Cinema.Sync msg){
   if(!active(Minecraft.getInstance()))return;
   if(msg.url().isEmpty()){clear();return;}
+  if(Youtube.accepts(msg.url())){
+   if(youtube==null||state==null||!state.url().equals(msg.url())){
+    clear();
+    tex=new DynamicTexture(Youtube.W,Youtube.H,true);
+    Minecraft.getInstance().getTextureManager().register(SCREEN,tex);
+    warned=false;youtube=new Youtube(msg.url());
+   }
+   state=msg;base=System.nanoTime();return;
+  }
   if(!msg.url().matches("https://example[.]invalid/video[?]k=media-[0-9a-f-]+&t=[0-9]+&s=[0-9a-f]{64}"))return;
   if(!Lib.ready){
    Lib.ensure(DLL.get());
@@ -110,6 +125,7 @@ public class Client implements ClientModInitializer {
   toggle=net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(
    new net.minecraft.client.KeyMapping("key.cinema_acer.fullscreen",org.lwjgl.glfw.GLFW.GLFW_KEY_F10,"key.categories.cinema_acer"));
   net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(Client::addServer);
+  net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(c->leave());
   ClientPlayConnectionEvents.JOIN.register((h,sender,c)->{leave();owner=h;});
   ClientPlayNetworking.registerGlobalReceiver(Cinema.Sync.ID,(msg,ctx)->{
    if(ctx.player()==ctx.client().player&&ctx.player().connection==owner)receive(msg);
@@ -127,25 +143,34 @@ public class Client implements ClientModInitializer {
    if(!active(c)&&(state!=null||pending!=null||player!=null))clear();
    if(pending!=null&&Lib.failed){if(asked){notifyUser("Cinema: falha no download. Nova tentativa em um minuto.");asked=false;} Lib.ensure(DLL.get());}
    if(pending!=null&&Lib.ready){var m=pending;pending=null;accept(m);}
-   while(volumeKey.consumeClick())if(c.screen==null&&player!=null&&state!=null&&here(c)){
+   while(volumeKey.consumeClick())if(c.screen==null&&hasPlayer()&&state!=null&&here(c)){
+    if(youtube!=null){ytVolume=ytVolume==0?100:ytVolume-25;notifyUser((youtube.live()?"Tela: ":"YouTube: ")+ytVolume+"%");continue;}
     int next=filmVolume<=50?150:filmVolume-25;
     if(player.volume(next)){filmVolume=next;notifyUser("Cinema: "+next+"%");}
    }
-   while(toggle.consumeClick())if(c.screen==null&&player!=null&&state!=null&&here(c))full=!full;
+   while(toggle.consumeClick())if(c.screen==null&&hasPlayer()&&state!=null&&here(c))full=!full;
+   if(youtube!=null&&state!=null){
+    if(youtube.error!=null&&!warned){notifyUser(youtube.error);warned=true;}
+    boolean pressed=c.screen==null&&!youtube.live()&&net.minecraft.client.gui.screens.Screen.hasControlDown()&&net.minecraft.client.gui.screens.Screen.hasShiftDown()&&com.mojang.blaze3d.platform.InputConstants.isKeyDown(c.getWindow().getWindow(),org.lwjgl.glfw.GLFW.GLFW_KEY_L);
+    if(pressed&&!ccDown)notifyUser(youtube.cycleCaptions());
+    ccDown=pressed;
+    youtube.sync(state.seconds()+(state.playing()?(System.nanoTime()-base)/1e9:0),state.playing(),ytVolume);
+    return;
+   }
    if(player==null||state==null)return;
    long n=System.nanoTime();
    if(!warned&&!player.ready&&n-opened>15_000_000_000L){notifyUser("Cinema: vídeo ainda sem imagem. Confira a conexão ou reinicie a sessão.");warned=true;}
    player.sync(state.seconds()+(state.playing()?(n-base)/1e9:0),state.playing());
   });
   net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register((g,t)->{
-   if(!full||!active(Minecraft.getInstance())||player==null||!player.ready)return;
+   if(!full||!active(Minecraft.getInstance())||!imageReady())return;
    int w=g.guiWidth(),h=g.guiHeight(),dw=Math.min(w,h*16/9),dh=dw*9/16;
    g.fill(0,0,w,h,0xff000000);
    g.blit(RenderType::guiTextured,SCREEN,(w-dw)/2,(h-dh)/2,0f,0f,dw,dh,dw,dh);
   });
   WorldRenderEvents.AFTER_ENTITIES.register(ctx->{
-   if(!active(Minecraft.getInstance())||player==null||tex==null||ctx.consumers()==null||ctx.matrixStack()==null)return;
-   player.upload(tex);if(!player.ready)return;
+   if(!active(Minecraft.getInstance())||!hasPlayer()||tex==null||ctx.consumers()==null||ctx.matrixStack()==null)return;
+   if(youtube!=null)youtube.upload(tex);else player.upload(tex);if(!imageReady())return;
    var stack=ctx.matrixStack();var eye=ctx.camera().getPosition();
    stack.pushPose();stack.translate(-eye.x,-eye.y,-eye.z);
    var mat=stack.last().pose();
