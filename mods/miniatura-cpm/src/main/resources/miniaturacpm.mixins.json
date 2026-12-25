@@ -5,7 +5,9 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "EntityRendererMixin",
-    "PlayerRendererMixin"
+    "PlayerRendererMixin",
+    "PaperdollMixin",
+    "PaperdollTelaMixin"
   ],
   "injectors": {
     "defaultRequire": 1
