@@ -3,12 +3,13 @@
   "id": "zipidx",
   "version": "${version}",
   "name": "Zip Pack Index",
-  "description": "Indexes zipped resource packs once so resource reloads stop rescanning the whole zip for every folder (big server packs load much faster).",
+  "description": "Makes the game open faster with big server packs: indexes zipped packs once, loads fonts without repeating work, and skips repeated startup work in Punchy and JourneyMap.",
   "authors": [
     "mforgedesign"
   ],
   "license": "MIT",
   "environment": "*",
+  "accessWidener": "zipidx.accesswidener",
   "mixins": [
     "zipidx.mixins.json"
   ],

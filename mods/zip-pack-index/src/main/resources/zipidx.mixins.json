@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "zipidx.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ZipResourcePackMixin"],
+  "mixins": ["ZipFileAccess", "ZipResourcePackMixin"],
+  "client": ["FontManagerMixin", "FontSetMixin", "JourneyMapMixin", "PunchyMixin", "SpaceFontMixin"],
   "injectors": { "defaultRequire": 1 }
 }

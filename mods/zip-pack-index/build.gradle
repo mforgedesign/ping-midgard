@@ -13,6 +13,10 @@ repositories {
 	maven { url = 'https://jm.gserv.me/repository/maven-public/' }
 }
 
+loom {
+	accessWidenerPath = file('src/main/resources/zipidx.accesswidener')
+}
+
 dependencies {
 
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

@@ -1,17 +1,9 @@
 package zipidx.mixin;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.FilePackResources;
 import net.minecraft.server.packs.PackResources;
@@ -24,77 +16,64 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import zipidx.PackIndex;
 
 /**
- * ZipResourcePack.findResources walks every entry of the zip on each call, and a resource reload calls it once per
- * namespace per loader, so a big server pack (tens of thousands of entries, 150+ namespaces) gets walked millions of
- * times. Keep a sorted index per open zip and visit only the entries under the requested folder.
+ * Vanilla walks every entry of the zip on each call, and a resource reload calls it once per namespace per loader, so a
+ * big server pack (40,000 entries, 200 namespaces) gets walked millions of times. Visit only the requested folder.
  */
 @Mixin(FilePackResources.class)
 public abstract class ZipResourcePackMixin {
-    private static final Map<ZipFile, ZipEntry[]> INDEX = Collections.synchronizedMap(new WeakHashMap<>());
-    private static final Comparator<ZipEntry> BY_NAME = Comparator.comparing(ZipEntry::getName);
+	@Shadow @Final static Logger LOGGER;
+	@Shadow @Final private FilePackResources.SharedZipFileAccess zipFileAccess;
 
-    @Shadow @Final static Logger LOGGER;
-    // the zip wrapper (ZipResourcePack.ZipFileWrapper) is a private class, so reach it reflectively
-    private static Field wrapperField;
-    private static Method openMethod;
+	@Shadow protected abstract String addPrefix(String path);
 
-    @Shadow protected abstract String addPrefix(String path);
+	@Inject(method = "listResources", at = @At("HEAD"), cancellable = true)
+	private void zipidx$listResources(PackType type, String namespace, String prefix, PackResources.ResourceOutput consumer, CallbackInfo ci) {
+		ci.cancel();
+		ZipFile zip = ((ZipFileAccess) (Object) zipFileAccess).zipidx$zip();
+		if (zip == null) {
+			return;
+		}
+		String namespaceDir = addPrefix(type.getDirectory() + "/" + namespace + "/");
+		String start = namespaceDir + prefix + "/";
+		PackIndex index = PackIndex.of(zip);
+		for (int i = index.first(start); i < index.size(); i++) {
+			ZipEntry entry = index.get(i);
+			String name = entry.getName();
+			if (!name.startsWith(start)) {
+				break;
+			}
+			String path = name.substring(namespaceDir.length());
+			ResourceLocation id = ResourceLocation.tryBuild(namespace, path);
+			if (id != null) {
+				consumer.accept(id, IoSupplier.create(zip, entry));
+			} else {
+				LOGGER.warn("Invalid path in datapack: {}:{}, ignoring", namespace, path);
+			}
+		}
+	}
 
-    @Inject(method = "listResources", at = @At("HEAD"), cancellable = true)
-    private void zipidx$findResources(PackType type, String namespace, String prefix, PackResources.ResourceOutput consumer, CallbackInfo ci) {
-        ci.cancel();
-        ZipFile zip = open();
-        if (zip == null) {
-            return;
-        }
-        // same paths as the vanilla method
-        String namespaceDir = addPrefix(type.getDirectory() + "/" + namespace + "/");
-        String start = namespaceDir + prefix + "/";
-        ZipEntry[] entries = INDEX.computeIfAbsent(zip, ZipResourcePackMixin::index);
-        int i = Arrays.binarySearch(entries, new ZipEntry(start), BY_NAME);
-        for (i = i < 0 ? -i - 1 : i; i < entries.length; i++) {
-            ZipEntry entry = entries[i];
-            String name = entry.getName();
-            if (!name.startsWith(start)) {
-                break;
-            }
-            String path = name.substring(namespaceDir.length());
-            ResourceLocation id = ResourceLocation.tryBuild(namespace, path);
-            if (id != null) {
-                consumer.accept(id, IoSupplier.create(zip, entry));
-            } else {
-                LOGGER.warn("Invalid path in datapack: {}:{}, ignoring", namespace, path);
-            }
-        }
-    }
-
-    private ZipFile open() {
-        try {
-            if (openMethod == null) {
-                Field field = FilePackResources.class.getDeclaredField("field_45038");
-                field.setAccessible(true);
-                Method method = field.getType().getDeclaredMethod("method_52426");
-                method.setAccessible(true);
-                wrapperField = field;
-                openMethod = method;
-            }
-            return (ZipFile) openMethod.invoke(wrapperField.get(this));
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Zip Pack Index: cannot open zip of " + this, e);
-        }
-    }
-
-    private static ZipEntry[] index(ZipFile zip) {
-        List<ZipEntry> files = new ArrayList<>();
-        for (ZipEntry entry : Collections.list(zip.entries())) {
-            if (!entry.isDirectory()) {
-                files.add(entry);
-            }
-        }
-        ZipEntry[] sorted = files.toArray(new ZipEntry[0]);
-        Arrays.sort(sorted, BY_NAME);
-        return sorted;
-    }
+	@Inject(method = "getNamespaces", at = @At("HEAD"), cancellable = true)
+	private void zipidx$getNamespaces(PackType type, CallbackInfoReturnable<Set<String>> cir) {
+		ZipFile zip = ((ZipFileAccess) (Object) zipFileAccess).zipidx$zip();
+		if (zip == null) {
+			cir.setReturnValue(Set.of());
+			return;
+		}
+		Set<String> valid = new HashSet<>();
+		for (String name : PackIndex.of(zip).folders(addPrefix(type.getDirectory() + "/"))) {
+			if (name.isEmpty()) {
+				continue;
+			}
+			if (ResourceLocation.isValidNamespace(name)) {
+				valid.add(name);
+			} else {
+				LOGGER.warn("Non [a-z0-9_.-] character in namespace {} in pack {}, ignoring", name, zip.getName());
+			}
+		}
+		cir.setReturnValue(valid);
+	}
 }
